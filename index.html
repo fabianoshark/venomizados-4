@@ -72,6 +72,10 @@ td.tot{font:italic 800 22px "Barlow Condensed",sans-serif;color:var(--mag)}
 .wk .nt{color:var(--mute);font-size:13px}
 .wk ol{list-style:none;margin:10px 0 0;padding:0}
 .wk li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.wk details{margin-top:8px}
+.wk summary{cursor:pointer;color:var(--ice);font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center}
+.wk summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.wk details ol{margin-top:4px}
 .wk li b{font:italic 800 18px "Barlow Condensed",sans-serif}
 .wk li .v{font:italic 800 19px "Barlow Condensed",sans-serif;color:var(--mag);white-space:nowrap}
 .wk li .cb{display:block;color:var(--mute);font-size:13px;white-space:nowrap}
@@ -114,36 +118,37 @@ td.tot{font:italic 800 22px "Barlow Condensed",sans-serif;color:var(--mag)}
   <section class="band sec">
     <div class="wrap">
       <h2 id="wTitle">Semanas</h2>
-      <p class="sub" style="margin:0 0 14px">Top 3 de cada semana, encerradas às terças-feiras.</p>
+      <p class="sub" style="margin:0 0 14px">Encerradas às terças-feiras.</p>
       <div class="weeks" id="weeks"></div>
     </div>
   </section>
 </main>
-<footer class="band foot"><div class="wrap">O ranking soma apenas quem entrou no Top 3 semanal publicado pela aliança.</div></footer>
+<footer class="band foot"><div class="wrap" id="foot">Total = Cube + Bounty.</div></footer>
 
+<!-- Dados do ranking: m = mês de referência, d = terça de encerramento, r = [jogador, cube, bounty], full = tabela completa da aliança -->
+<script type="application/json" id="dados">
+[{"m":"2026-09","d":"2026-09-01","r":[["Danwdias",76,9625],["kceBR",322,7550],["(VMZ) Brunow1993",0,7725]]},
+{"m":"2026-09","d":"2026-09-08","r":[["Matheus Gal",1174,11600],["Bandeiran12",1280,7225],["Danwdias",666,7425]]},
+{"m":"2026-09","d":"2026-09-15","r":[["(VMZ) Brunow1993",380,5375],["么ceifeiro",514,4875],["zoro",294,4700]]},
+{"m":"2026-09","d":"2026-09-22","r":[["kceBR",370,7850],["(VMZ) Brunow1993",274,7425],["Fuq Up Matchmaking",288,6950]]},
+{"m":"2026-09","d":"2026-09-29","r":[["(VMZ) Brunow1993",344,6675],["Matheus Gal",312,5900],["Dodi",164,5700]]},
+{"m":"2026-10","d":"2026-10-06","r":[["ViniciusFB",246,10175],["Danwdias",286,9425],["Dodi",232,6675]]},
+{"m":"2026-10","d":"2026-10-13","r":[["MjolnirDan",798,7850],["ViniciusFB",788,7625],["Matheus Gal",728,7125]]},
+{"m":"2026-10","d":"2026-10-21","r":[["Fuq Up Matchmaking",190,7550],["ViniciusFB",270,6325],["Gabs",342,5850]]},
+{"m":"2026-10","d":"2026-10-27","r":[["Danwdias",554,10250],["kceBR",666,9175],["Fuq Up Matchmaking",640,6150]]},
+{"m":"2026-11","d":"2026-11-03","r":[["kceBR",272,10750],["Fuq Up Matchmaking",544,7725],["THURRZY",16,5225]]},
+{"m":"2026-11","d":"2026-11-10","r":[["kceBR",426,13550],["Danwdias",842,11725],["ViniciusFB",390,9250]]},
+{"m":"2026-11","d":"2026-11-17","full":true,"r":[["kceBR",286,8975],["WOLF_GamerTV",286,6500],["Danwdias",526,5650],["fShark",34,5550],["(VMZ) Brunow1993",172,4925],["Cotti",216,4875],["THURRZY",340,4675],["ViniciusFB",118,4825],["Fuq Up Matchmaking",250,4625],["ASKELADD",136,3750],["Dodi",96,3725],["Giglio",76,3600],["zoro",250,3375],["MjolnirDan",84,3525],["Nameless",72,3475],["Matheus Gal",298,3075],["IGÃO",442,2750],["Tesla",168,2775],["menephit",98,2700],["么ceifeiro",32,2450],["ink Luztインク欲",84,2300],["Argentos",36,2025],["gotia",74,1975],["[VNMZ] Art",190,1750],["MateuZito",236,1125],["Fyzzen",0,625],["Gabs",592,0]]},
+{"m":"2026-11","d":"2026-11-24","full":true,"r":[["Matheus Gal",208,9175],["Fuq Up Matchmaking",164,7250],["THURRZY",344,6625],["kceBR",608,5400],["ViniciusFB",228,5300],["Danwdias",208,5025],["Giglio",74,3800],["zoro",290,3575],["Nameless",106,3750],["MateuZito",96,3650],["ASKELADD",84,3650],["Dodi",218,3500],["Cotti",90,3000],["Tesla",100,2950],["[VNMZ] Art",86,2525],["gotia",70,2425],["么ceifeiro",110,2350],["ink Luztインク欲",52,2350],["IGÃO",78,1650],["MjolnirDan",156,1525],["Gabs",62,1575],["Argentos",42,1450],["menephit",98,1075],["WOLF_GamerTV",32,775],["Fyzzen",0,625],["fShark",12,75],["(VMZ) Brunow1993",0,0]]},
+{"m":"2026-11","d":"2026-12-01","note":"Fechamento final de novembro","full":true,"r":[["ViniciusFB",504,9400],["THURRZY",448,8100],["kceBR",174,7800],["Matheus Gal",234,6350],["Dodi",360,6200],["么ceifeiro",82,4950],["Cotti",86,4575],["Danwdias",116,4500],["Fuq Up Matchmaking",88,4200],["zoro",320,3850],["Giglio",84,3875],["Nameless",268,3500],["ASKELADD",198,3325],["menephit",64,3425],["MateuZito",110,3275],["WOLF_GamerTV",26,3150],["Fyzzen",0,3025],["gotia",10,2900],["fShark",102,2300],["(VMZ) Brunow1993",110,2275],["IGÃO",134,2200],["ink Luztインク欲",50,1425],["MjolnirDan",56,1050],["Argentos",16,1025],["Gabs",202,600],["[VNMZ] Art",74,650],["Tesla",74,350]]},
+{"m":"2026-12","d":"2026-12-08","full":true,"r":[["ViniciusFB",1006,13375],["THURRZY",784,13150],["kceBR",690,8450],["Freekah",566,8225],["Matheus Gal",594,6850],["Dodi",312,5175],["Fuq Up Matchmaking",390,4550],["Cotti",344,4375],["zoro",658,3975],["么ceifeiro",182,4400],["Giglio",166,3425],["Nameless",224,3325],["(VMZ) Brunow1993",396,3150],["fShark",268,3275],["[VNMZ] Art",212,3200],["MateuZito",206,3150],["MjolnirDan",572,2250],["ASKELADD",62,2600],["Tesla",194,2400],["ink Luztインク欲",40,2375],["menephit",236,2050],["gotia",68,1950],["Gabs",516,1300],["Argentos",64,1725],["ttaccio",210,1175],["Danwdias",96,1250],["Fyzzen",40,800],["IGÃO",170,450],["WOLF_GamerTV",0,0]]},
+{"m":"2026-12","d":"2026-12-15","full":true,"r":[["THURRZY",310,8225],["么ceifeiro",310,7650],["Fuq Up Matchmaking",284,7250],["Dodi",320,6775],["Matheus Gal",326,6175],["kceBR",560,5500],["zoro",376,5275],["Cotti",236,4725],["ViniciusFB",352,4100],["WOLF_GamerTV",300,3950],["Nameless",90,3975],["Freekah",174,3775],["ASKELADD",106,3450],["Danwdias",192,2825],["Gabs",202,2550],["[VNMZ] Art",210,2500],["Giglio",132,2375],["gotia",164,2200],["fShark",66,2000],["Argentos",128,1825],["Fyzzen",66,1825],["MateuZito",130,1750],["(VMZ) Brunow1993",182,1525],["menephit",132,1400],["MjolnirDan",78,1225],["Tesla",76,1175],["ink Luztインク欲",78,825],["ttaccio",40,0],["IGÃO",38,0],["Deatth",0,0]]}]
+</script>
 <script>
 {
 const SHORT=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const MONTHS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-// m = mês de referência (AAAA-MM); d = data de encerramento (terça-feira); r = [jogador, cube, bounty]
-const WEEKS=[
- {m:'2026-09',d:'2026-09-01',r:[['Danwdias',76,9625],['kceBR',322,7550],['(VMZ) Brunow1993',0,7725]]},
- {m:'2026-09',d:'2026-09-08',r:[['Matheus Gal',1174,11600],['Bandeiran12',1280,7225],['Danwdias',666,7425]]},
- {m:'2026-09',d:'2026-09-15',r:[['(VMZ) Brunow1993',380,5375],['么ceifeiro',514,4875],['zoro',294,4700]]},
- {m:'2026-09',d:'2026-09-22',r:[['kceBR',370,7850],['(VMZ) Brunow1993',274,7425],['Fuq Up Matchmaking',288,6950]]},
- {m:'2026-09',d:'2026-09-29',r:[['(VMZ) Brunow1993',344,6675],['Matheus Gal',312,5900],['Dodi',164,5700]]},
- {m:'2026-10',d:'2026-10-06',r:[['ViniciusFB',246,10175],['Danwdias',286,9425],['Dodi',232,6675]]},
- {m:'2026-10',d:'2026-10-13',r:[['MjolnirDan',798,7850],['ViniciusFB',788,7625],['Matheus Gal',728,7125]]},
- {m:'2026-10',d:'2026-10-21',r:[['Fuq Up Matchmaking',190,7550],['ViniciusFB',270,6325],['Gabs',342,5850]]},
- {m:'2026-10',d:'2026-10-27',r:[['Danwdias',554,10250],['kceBR',666,9175],['Fuq Up Matchmaking',640,6150]]},
- {m:'2026-11',d:'2026-11-03',r:[['kceBR',272,10750],['Fuq Up Matchmaking',544,7725],['THURRZY',16,5225]]},
- {m:'2026-11',d:'2026-11-10',r:[['kceBR',426,13550],['Danwdias',842,11725],['ViniciusFB',390,9250]]},
- {m:'2026-11',d:'2026-11-17',r:[['kceBR',286,8975],['WOLF_GamerTV',286,6500],['Danwdias',526,5650]]},
- {m:'2026-11',d:'2026-11-24',r:[['Matheus Gal',208,9175],['Fuq Up Matchmaking',164,7250],['THURRZY',344,6625]]},
- {m:'2026-11',d:'2026-12-01',note:'Fechamento final de novembro',r:[['ViniciusFB',504,9400],['THURRZY',448,8100],['kceBR',174,7800]]},
- {m:'2026-12',d:'2026-12-08',r:[['ViniciusFB',1006,13375],['THURRZY',784,13150],['kceBR',690,8450]]},
- {m:'2026-12',d:'2026-12-15',r:[['THURRZY',310,8225],['么ceifeiro',310,7650],['Fuq Up Matchmaking',284,7250]]}
-];
+const WEEKS=JSON.parse(document.getElementById('dados').textContent);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('pt-BR');
 const br=d=>d.split('-').reverse().join('/');
@@ -157,10 +162,12 @@ function aggregate(weeks){
   const map=new Map();
   for(const w of weeks)w.r.forEach(([n,c,b],i)=>{
     const p=map.get(n)||{n,c:0,b:0,t:0,app:0,med:[0,0,0]};
-    p.c+=c;p.b+=b;p.t+=c+b;p.app++;p.med[i]++;map.set(n,p);
+    p.c+=c;p.b+=b;p.t+=c+b;if(i<3){p.app++;p.med[i]++}map.set(n,p);
   });
   return [...map.values()].sort((a,b)=>b.t-a.t||b.med[0]-a.med[0]||b.med[1]-a.med[1]||a.n.localeCompare(b.n));
 }
+const li=([n,c,b],i)=>`<li><b style="color:var(${['--gold','--silver','--bronze'][i]||'--mute'})">${i+1}º</b><span>${esc(n)}<span class="cb">Cube ${fmt(c)} · Bounty ${fmt(b)}</span></span><span class="v">${fmt(c+b)}</span></li>`;
+{const f=WEEKS.filter(w=>w.full),t=WEEKS.filter(w=>!w.full);$('foot').textContent='Total = Cube + Bounty. '+(f.length&&t.length?`Até ${br(t[t.length-1].d)} o ranking soma só o Top 3 publicado de cada semana; a partir de ${br(f[0].d)}, soma a tabela completa da aliança.`:f.length?'O ranking soma a tabela completa da aliança em todas as semanas.':'O ranking soma o Top 3 publicado de cada semana.')}
 function render(){
   try{localStorage.setItem('vmz-rank',JSON.stringify(st))}catch(e){}
   $('year').value=st.y;
@@ -180,7 +187,7 @@ function render(){
   const max=rk[0]?.t||1;
   const medals=p=>`<span class="md">${p.med[0]?`<span class="g" title="1º lugar">${p.med[0]}</span>`:''}${p.med[1]?`<span class="sv" title="2º lugar">${p.med[1]}</span>`:''}${p.med[2]?`<span class="bz" title="3º lugar">${p.med[2]}</span>`:''}</span>`;
   $('rows').innerHTML=rk.map((p,i)=>`<tr class="t${i+1}"><td class="p">${i+1}</td><td class="n"><strong>${esc(p.n)}</strong><div class="mob">${medals(p)}<span>${p.app}× no Top 3</span><span class="cbm">Cube ${fmt(p.c)} · Bounty ${fmt(p.b)}</span></div><div class="bar" style="width:${(p.t/max*100).toFixed(1)}%"><span style="width:${(p.c/p.t*100).toFixed(2)}%"></span><span style="flex:1"></span></div></td><td>${medals(p)}</td><td>${p.app}</td><td>${fmt(p.c)}</td><td>${fmt(p.b)}</td><td class="tot">${fmt(p.t)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty" style="text-align:left">Nenhuma semana encerrada neste mês ainda.</td></tr>';
-  $('weeks').innerHTML=weeks.slice().reverse().map(w=>`<article class="wk"><h3>Semana encerrada em ${br(w.d)}</h3>${w.note?`<div class="nt">${esc(w.note)}</div>`:''}<ol>${w.r.map(([n,c,b],i)=>`<li><b style="color:var(${['--gold','--silver','--bronze'][i]})">${i+1}º</b><span>${esc(n)}<span class="cb">Cube ${fmt(c)} · Bounty ${fmt(b)}</span></span><span class="v">${fmt(c+b)}</span></li>`).join('')}</ol></article>`).join('')||'<p class="empty">As semanas aparecem aqui assim que forem encerradas.</p>';
+  $('weeks').innerHTML=weeks.slice().reverse().map(w=>`<article class="wk"><h3>Semana encerrada em ${br(w.d)}</h3>${w.note?`<div class="nt">${esc(w.note)}</div>`:''}<ol>${w.r.slice(0,3).map(li).join('')}</ol>${w.r.length>3?`<details><summary>Ver todos os ${w.r.length} jogadores</summary><ol start="4">${w.r.slice(3).map((x,i)=>li(x,i+3)).join('')}</ol></details>`:''}</article>`).join('')||'<p class="empty">As semanas aparecem aqui assim que forem encerradas.</p>';
 }
 $('year').addEventListener('change',e=>{st={y:e.target.value,m:'all'};render()});
 $('months').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;render()});
